@@ -2,6 +2,9 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+
+
+    kotlin("plugin.serialization") version "2.0.21"
 }
 
 android {
@@ -61,14 +64,31 @@ dependencies {
     //navigation
     implementation("androidx.navigation:navigation-compose:2.9.6")
 
-        implementation("androidx.compose.material3:material3:1.3.1")
-        implementation("androidx.compose.material:material:1.7.5")
 
-        implementation(platform("androidx.compose:compose-bom:2025.01.00"))
-        implementation("androidx.compose.ui:ui")
-        implementation("androidx.compose.ui:ui-tooling-preview")
-        implementation("androidx.compose.material3:material3") // or material (not both)
-        debugImplementation("androidx.compose.ui:ui-tooling")
-        implementation("androidx.compose.material3:material3:1.3.1")
-        implementation("androidx.compose.material3:material3:1.3.0")
+    implementation("androidx.compose.material3:material3:1.3.1")
+    implementation("androidx.compose.material:material:1.7.5")
+    implementation(platform("androidx.compose:compose-bom:2025.01.00"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+    implementation("androidx.compose.material3:material3") // or material (not both)
+    debugImplementation("androidx.compose.ui:ui-tooling")
+    implementation("androidx.compose.material3:material3:1.3.1")
+    implementation("androidx.compose.material3:material3:1.3.0")
+
+
+    // Ktor Client
+    implementation("io.ktor:ktor-client-core:2.3.4")
+    implementation("io.ktor:ktor-client-okhttp:2.3.4")
+    implementation("io.ktor:ktor-client-content-negotiation:2.3.4")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.4")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
+    implementation("io.ktor:ktor-client-logging:2.3.4")
+
+
+    // Kotlinx Serialization
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
+
+
+//    view model
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.0")
 }

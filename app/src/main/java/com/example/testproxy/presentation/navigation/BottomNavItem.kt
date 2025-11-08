@@ -1,4 +1,4 @@
-package com.example.testproxy
+package com.example.testproxy.presentation.navigation
 
 import androidx.compose.ui.graphics.vector.ImageVector
 

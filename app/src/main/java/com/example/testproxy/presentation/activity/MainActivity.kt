@@ -1,28 +1,21 @@
-package com.example.testproxy
+package com.example.testproxy.presentation.activity
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.BadgedBox
 import androidx.compose.material.BottomNavigation
 import androidx.compose.material.BottomNavigationItem
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Badge
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -34,18 +27,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.view.WindowCompat
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.testproxy.presentation.navigation.BottomNavItem
+import com.example.testproxy.presentation.ui.AppHomeContent
 import com.example.testproxy.ui.theme.TestProxyTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
 
         setContent {
             TestProxyTheme {
@@ -54,7 +47,6 @@ class MainActivity : ComponentActivity() {
                 Scaffold(
                     bottomBar = {
                         BottomNavigationBar(
-//                            modifier = Modifier.navigationBarsPadding(),
                             items = listOf(
                                 BottomNavItem(
                                     name = "Home",
@@ -149,10 +141,10 @@ fun BottomNavigationBar(
 @Composable
 fun HomeScreen() {
     Box(
-        modifier = Modifier.fillMaxSize()
-            .background(Color.Yellow),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
+        Myapp()
         Text(text = "Home screen")
     }
 }
@@ -175,4 +167,14 @@ fun SettingsScreen() {
     ) {
         Text(text = "Settings screen")
     }
+}
+
+@Composable
+fun Myapp(){
+    Scaffold(
+        content = {
+            AppHomeContent()
+
+        }
+    )
 }
