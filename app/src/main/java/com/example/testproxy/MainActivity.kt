@@ -81,6 +81,7 @@ class MainActivity : ComponentActivity() {
                     }
                 ) {
                     Navigation(navController = navController)
+                    Box(modifier = Modifier.padding(it))
                 }
             }
         }
